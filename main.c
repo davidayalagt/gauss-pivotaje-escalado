@@ -141,3 +141,16 @@ void CalcularFactoresDeEscala(float matriz[N][N], float factoresDeEscala[N]) {
         }
     }
 }
+
+// SUB-RUTINA AUXILIAR
+// Retorna el valor absoluto de un número.
+// Recibe: valor (número)
+// Devuelve: Valor absoluto
+
+float Absoluto(float valor) {
+    if (valor < 0) {
+        return -valor;
+    } else {
+        return valor;
+    }
+}
