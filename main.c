@@ -75,3 +75,36 @@ void LeerMatriz(float matriz[N][N]) {
     }
     printf("\n");
 }
+
+// SUB-RUTINA AUXILIAR
+// Retorna el valor absoluto de un número.
+// Recibe: valor (número)
+// Devuelve: Valor absoluto
+
+float Absoluto(float valor) {
+    if (valor < 0) {
+        return -valor;
+    } else {
+        return valor;
+    }
+}
+
+// SUB-RUTINA
+// Muestra la matriz en la consola.
+// Recibe: matriz (matriz a mostrar)
+//         mensaje (mensaje descriptivo a mostrar antes de la matriz)
+// Devuelve: Nada
+
+void MostrarMatriz(float matriz[N][N], const char* mensaje) {
+    printf("%s", mensaje);
+    printf("============================\n\n");
+    
+    for (int fila = 0; fila < N; fila++) {
+        for (int columna = 0; columna < N; columna++) {
+            printf("%10.4f ", matriz[fila][columna]);
+        }
+        printf("\n");
+    }
+    
+    printf("\n");
+}
