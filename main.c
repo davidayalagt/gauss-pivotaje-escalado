@@ -1,5 +1,6 @@
 #include <stdio.h>
 #define N 4
+#define USAR_CASO_PREDEFINIDO 1  // Cambiar a 0 para entrada manual del usuario
 
 void InicializarMatriz(float matriz[N][N]);
 void LeerMatriz(float matriz[N][N]);
@@ -19,8 +20,16 @@ int main() {
     // PASO 1: Inicializar la matriz con ceros
     InicializarMatriz(matrizDeCoeficientes);
 
-    // PASO 2: Leer los datos de la matriz desde el usuario
-    LeerMatriz(matrizDeCoeficientes);
+    // PASO 2: Leer los datos de la matriz desde el usuario o usar caso predefinido
+    #if USAR_CASO_PREDEFINIDO
+        // Caso predefinido: Primer ejemplo 4x4 del documento de ejemplos
+        matrizDeCoeficientes[0][0] = 1.0;  matrizDeCoeficientes[0][1] = 2.0;  matrizDeCoeficientes[0][2] = 3.0;  matrizDeCoeficientes[0][3] = 4.0;
+        matrizDeCoeficientes[1][0] = 2.0;  matrizDeCoeficientes[1][1] = 1.0;  matrizDeCoeficientes[1][2] = 2.0;  matrizDeCoeficientes[1][3] = 3.0;
+        matrizDeCoeficientes[2][0] = 3.0;  matrizDeCoeficientes[2][1] = 2.0;  matrizDeCoeficientes[2][2] = 1.0;  matrizDeCoeficientes[2][3] = 2.0;
+        matrizDeCoeficientes[3][0] = 4.0;  matrizDeCoeficientes[3][1] = 3.0;  matrizDeCoeficientes[3][2] = 2.0;  matrizDeCoeficientes[3][3] = 1.0;
+    #else
+        LeerMatriz(matrizDeCoeficientes);
+    #endif
 
     // Mostrar la matriz ingresada
     MostrarMatriz(matrizDeCoeficientes, "\nMatriz Ingresada:\n");
