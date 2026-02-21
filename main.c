@@ -216,3 +216,71 @@ void HacerCerosLosElementosBajoElPivote(float matriz[N][N], int filaPivote, int 
         }
     }
 }
+
+// SUB-RUTINA
+// Busca el elemento con mayor valor escalado en la columna actual (desde la fila actual hacia abajo)
+// y lo coloca en la posición del pivote mediante intercambio de filas.
+//
+// El "valor escalado" es el cociente entre el valor absoluto del elemento y el factor de escala de su fila.
+// Esto permite comparar elementos de filas con magnitudes diferentes de forma equitativa.
+//
+// ¿CÓMO FUNCIONA EL PIVOTAJE PARCIAL ESCALADO?
+// En cada iteración, buscamos el elemento más grande (en términos relativos a su fila)
+// en la columna actual, desde la fila actual hacia abajo.
+//
+// Para comparar dos elementos de forma justa:
+//   - Elemento en Fila 1: 0.001, Factor de escala de Fila 1: 0.003 → Razón = 0.001 / 0.003 ≈ 0.33
+//   - Elemento en Fila 2: 100,   Factor de escala de Fila 2: 300   → Razón = 100 / 300 ≈ 0.33
+//
+// Aunque los valores absolutos son muy diferentes, sus razones son iguales.
+// El pivotaje escalado compara estas razones, no los valores absolutos.
+//
+// Recibe: matrizDeCoeficientes (matriz que será modificada)
+//         factoresDeEscala (vector con los factores de escala)
+//         filaPivote (fila donde está el pivote)
+//         columnaPivote (columna donde está el pivote)
+// Devuelve: Nada (modifica la matriz directamente)
+
+void PromoverFilaConMaximoValorEscalado(float matriz[N][N], float factoresDeEscala[N], int filaPivote, int columnaPivote) {
+    int ultimaFila = N - 1;
+    
+    // Inicializar la búsqueda del máximo valor escalado
+    int filaDelMaximo = filaPivote;
+    
+    // Calcular el valor escalado del elemento en la posición del pivote
+    // Valor escalado = |elemento| / factor de escala
+    float valorEscaladoMaximo = Absoluto(matriz[filaPivote][columnaPivote]) / factoresDeEscala[filaPivote];
+
+    // Recorrer todas las filas debajo de la fila del pivote
+    for (int fila = filaPivote + 1; fila <= ultimaFila; fila++) {
+        
+        // Calcular el valor escalado del elemento en la columna actual
+        float valorEscaladoActual = Absoluto(matriz[fila][columnaPivote]) / factoresDeEscala[fila];
+        
+        // Comparar el valor escalado actual con el máximo encontrado hasta ahora
+        if (valorEscaladoActual > valorEscaladoMaximo) {
+            valorEscaladoMaximo = valorEscaladoActual;
+            filaDelMaximo = fila;
+        }
+    }
+
+    // Si la fila con el valor escalado máximo no es la fila del pivote, intercambiarlas
+    // Esto asegura que el elemento de mayor valor escalado esté en la posición del pivote
+    if (filaDelMaximo != filaPivote) {
+        IntercambiarFilas(matriz, filaPivote, filaDelMaximo);
+        
+        // IMPORTANTE: También intercambiar los factores de escala correspondientes
+        // Los factores de escala están asociados a las filas, así que deben moverse con ellas
+        float factorTemporal = factoresDeEscala[filaPivote];
+        factoresDeEscala[filaPivote] = factoresDeEscala[filaDelMaximo];
+        factoresDeEscala[filaDelMaximo] = factorTemporal;
+    }
+    
+    // Validación temprana: verificar que el pivote no sea cero
+    // Si después de promover la mejor fila el pivote sigue siendo cero,
+    // la matriz es singular y no puede ser reducida
+    float elementoPivote = matriz[filaPivote][columnaPivote];
+    if (elementoPivote == 0) {
+        printf("Error: El pivote es cero. Matriz singular. No se puede continuar.\n");
+    }
+}
