@@ -174,3 +174,45 @@ void CalcularFactoresDeEscala(float matriz[N][N], float factoresDeEscala[N]) {
         }
     }
 }
+
+// SUB-RUTINA
+// Realiza operaciones de fila para hacer cero todos los elementos debajo del pivote.
+// Recibe: matrizDeCoeficientes (matriz que será modificada)
+//         filaPivote (fila donde está el pivote)
+//         columnaPivote (columna donde está el pivote)
+// Devuelve: Nada (modifica la matriz directamente)
+
+void HacerCerosLosElementosBajoElPivote(float matriz[N][N], int filaPivote, int columnaPivote) {
+    int ultimaFila = N - 1;
+    int ultimaColumna = N - 1;
+    
+    // Recorrer todas las filas debajo del pivote
+    for (int filaAModificar = filaPivote + 1; filaAModificar <= ultimaFila; filaAModificar++) {
+
+        // Obtener el elemento pivote y el elemento a eliminar
+        float elementoPivote = matriz[filaPivote][columnaPivote];
+        float elementoBajoPivote = matriz[filaAModificar][columnaPivote];
+        
+        // Verificar que el pivote no sea cero
+        if (elementoPivote == 0) {
+            printf("Error: El pivote es cero. Matriz singular.\n");
+            return;
+        }
+
+        // Calcular el factor de multiplicación
+        // Este factor determina cuántas veces debemos restar la fila del pivote
+        // para hacer cero el elemento en la columna actual
+        float factorDeMultiplicacion = elementoBajoPivote / elementoPivote;
+
+        // Aplicar la operación a toda la fila
+        // Fila_Actual = Fila_Actual - (Factor × Fila_Pivote)
+        for (int columna = columnaPivote; columna <= ultimaColumna; columna++) {
+            
+            float valorDeFilaPivote = matriz[filaPivote][columna];
+            float valorDeFilaAModificar = matriz[filaAModificar][columna];
+
+            matriz[filaAModificar][columna] = 
+                valorDeFilaAModificar - (factorDeMultiplicacion * valorDeFilaPivote);
+        }
+    }
+}
