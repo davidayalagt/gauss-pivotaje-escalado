@@ -95,3 +95,49 @@ void MostrarMatriz(float matriz[N][N], const char* mensaje) {
     
     printf("\n");
 }
+
+// SUB-RUTINA
+// Calcula el factor de escala para cada fila.
+// El factor de escala es el valor absoluto máximo en esa fila.
+// Esto se utiliza para normalizar las filas antes de comparar elementos para el pivotaje.
+//
+// ¿POR QUÉ NECESITAMOS FACTORES DE ESCALA?
+// Considere dos filas:
+//   Fila 1: [ 0.001,  0.002,  0.003 ]  → Factor de escala = 0.003
+//   Fila 2: [ 100,    200,    300   ]  → Factor de escala = 300
+//
+// Sin escalado, el elemento 100 de la Fila 2 parecería mucho más grande que 0.001 de la Fila 1,
+// aunque en términos relativos a sus propias filas, ambos elementos tienen la misma magnitud.
+// El escalado nos permite comparar elementos de forma más justa, considerando la magnitud
+// relativa de cada fila.
+//
+// Recibe: matrizDeCoeficientes (matriz)
+//         factoresDeEscala (vector que almacenará los factores de escala)
+// Devuelve: Nada (modifica el vector de factores de escala)
+
+void CalcularFactoresDeEscala(float matriz[N][N], float factoresDeEscala[N]) {
+    // Recorrer cada fila de la matriz
+    for (int fila = 0; fila < N; fila++) {
+        
+        // Inicializar el factor de escala con el primer elemento de la fila
+        factoresDeEscala[fila] = Absoluto(matriz[fila][0]);
+        
+        // Buscar el valor absoluto máximo en la fila
+        for (int columna = 1; columna < N; columna++) {
+            
+            float valorAbsoluto = Absoluto(matriz[fila][columna]);
+            
+            // Si encontramos un valor mayor, actualizamos el factor de escala
+            if (valorAbsoluto > factoresDeEscala[fila]) {
+                factoresDeEscala[fila] = valorAbsoluto;
+            }
+        }
+        
+        // Validación: verificar que el factor de escala no sea cero
+        // Si una fila es completamente cero, la matriz es singular
+        if (factoresDeEscala[fila] == 0) {
+            printf("Error: Fila %d es completamente cero. Matriz singular.\n", fila);
+            return;
+        }
+    }
+}
