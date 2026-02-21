@@ -284,3 +284,34 @@ void PromoverFilaConMaximoValorEscalado(float matriz[N][N], float factoresDeEsca
         printf("Error: El pivote es cero. Matriz singular. No se puede continuar.\n");
     }
 }
+
+// SUB-RUTINA
+// Transforma la matriz en una matriz triangular superior mediante operaciones de fila.
+// Utiliza pivotaje parcial escalado para mejorar la estabilidad numérica.
+//
+// Recibe: matrizDeCoeficientes (matriz que será modificada in-place)
+//         factoresDeEscala (vector con los factores de escala de cada fila)
+// Devuelve: Nada (modifica la matriz directamente)
+
+void EliminacionGaussianaConPivoteoEscalado(float matriz[N][N], float factoresDeEscala[N]) {
+    // Definir el último índice de filas y columnas para mayor claridad semántica.
+    int ultimaFila = N - 1;
+    int ultimaColumna = N - 1;
+    
+    // El bucle principal itera sobre las columnas que usaremos como pivote.
+    // La variable 'columnaPivote' representa la columna que estamos procesando.
+    // Procesamos desde la columna 0 hasta ultimaColumna - 1,
+    // porque la última columna no necesita ser eliminada.
+    
+    for (int columnaPivote = 0; columnaPivote < ultimaColumna; columnaPivote++) {
+
+        // En cada iteración, estamos en la posición diagonal de la matriz.
+        int filaPivote = columnaPivote;
+        
+        // PASO 1: Promover la fila con el máximo valor escalado a la posición del pivote
+        PromoverFilaConMaximoValorEscalado(matriz, factoresDeEscala, filaPivote, columnaPivote);
+        
+        // PASO 2: Hacer ceros en todos los elementos debajo del pivote
+        HacerCerosLosElementosBajoElPivote(matriz, filaPivote, columnaPivote);
+    }
+}
