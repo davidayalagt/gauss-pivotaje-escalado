@@ -295,3 +295,23 @@ void HacerCerosLosElementosBajoElPivote(float matriz[N][N], int filaPivote, int 
         }
     }
 }
+
+// SUB-RUTINA AUXILIAR
+// Intercambia dos filas de la matriz.
+// Recibe: matriz (matriz)
+//         fila1, fila2 (filas a intercambiar)
+// Devuelve: Nada (modifica la matriz directamente)
+
+void IntercambiarFilas(float matriz[N][N], int fila1, int fila2) {
+    int ultimaColumna = N - 1;
+    
+    for (int columna = 0; columna <= ultimaColumna; columna++) {
+        // Guardar los valores de ambas filas en la columna actual
+        float valorFila1 = matriz[fila1][columna];
+        float valorFila2 = matriz[fila2][columna];
+        
+        // Realizar el intercambio explícito
+        matriz[fila1][columna] = valorFila2;
+        matriz[fila2][columna] = valorFila1;
+    }
+}
